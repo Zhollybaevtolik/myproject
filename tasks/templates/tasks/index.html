@@ -1,0 +1,42 @@
+{% extends "tasks/base.html" %}
+{% block title %}Мои задачи{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h1>Мои задачи</h1>
+  <a class="btn btn-primary" href="{% url 'tasks:task_add' %}">Добавить</a>
+</div>
+
+<form method="get" class="mb-3">
+  <div class="input-group">
+    <input name="q" value="{{ q }}" placeholder="Поиск..." class="form-control">
+    <button class="btn btn-outline-secondary" type="submit">Поиск</button>
+    <a class="btn btn-outline-secondary" href="{% url 'tasks:index' %}">Сброс</a>
+  </div>
+</form>
+
+{% if tasks %}
+<ul class="list-group">
+  {% for task in tasks %}
+  <li class="list-group-item d-flex justify-content-between align-items-start">
+    <div>
+      <h5 class="{% if task.completed %}text-decoration-line-through text-muted{% endif %}">{{ task.title }}</h5>
+      <small class="text-muted">{{ task.created_at|date:"Y-m-d H:i" }}{% if task.due_date %} · срок: {{ task.due_date }}{% endif %}</small>
+      <p class="mb-0">{{ task.description|linebreaksbr }}</p>
+    </div>
+    <div class="btn-group-vertical">
+      <form method="post" action="{% url 'tasks:task_toggle' task.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm {% if task.completed %}btn-success{% else %}btn-outline-success{% endif %}">
+          {% if task.completed %}Выполнено{% else %}Отметить{% endif %}
+        </button>
+      </form>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'tasks:task_edit' task.pk %}">Редактировать</a>
+      <a class="btn btn-sm btn-outline-danger" href="{% url 'tasks:task_delete' task.pk %}">Удалить</a>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">Нет задач. Добавьте первую задачу.</p>
+{% endif %}
+{% endblock %}

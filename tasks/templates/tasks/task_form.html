@@ -1,0 +1,21 @@
+{% extends "tasks/base.html" %}
+{% block content %}
+<h2>{{ title }}</h2>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <div class="mb-3">
+    {{ form.title.label_tag }} {{ form.title }}
+  </div>
+  <div class="mb-3">
+    {{ form.description.label_tag }} {{ form.description }}
+  </div>
+  <div class="mb-3">
+    {{ form.due_date.label_tag }} {{ form.due_date }}
+  </div>
+  <div class="form-check mb-3">
+    {{ form.completed }} {{ form.completed.label_tag }}
+  </div>
+  <button class="btn btn-primary" type="submit">Сохранить</button>
+  <a class="btn btn-secondary" href="{% url 'tasks:index' %}">Отмена</a>
+</form>
+{% endblock %}
